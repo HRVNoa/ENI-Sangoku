@@ -1,0 +1,99 @@
+<section class="container">
+
+  @if ((characters$ | async)?.meta; as metas) {
+    <nav>
+      <ul style="display: flex; justify-content: center; align-items: center; gap: 0.5rem; list-style: none; padding: 0;">
+
+        <!-- Bouton Previous -->
+        <button
+          (click)="previousPage(metas.currentPage - 1)"
+          [disabled]="metas.currentPage === 1">
+          ← Précédent
+        </button>
+
+        <!-- Première page -->
+        <button
+          (click)="previousPage(1)"
+          [class.outline]="metas.currentPage !== 1">
+          1
+        </button>
+
+        <!-- Ellipse si nécessaire -->
+        @if (metas.currentPage > 3) {
+          <span>...</span>
+        }
+
+        <!-- Pages autour de la page courante -->
+        @for (page of [metas.currentPage - 1, metas.currentPage, metas.currentPage + 1]; track page) {
+          @if (page > 1 && page < metas.totalPages) {
+            <button
+              (click)="previousPage(page)"
+              [class.outline]="page !== metas.currentPage">
+              {{ page }}
+            </button>
+          }
+        }
+
+        <!-- Ellipse si nécessaire -->
+        @if (metas.currentPage < metas.totalPages - 2) {
+          <span>...</span>
+        }
+
+        <!-- Dernière page -->
+        @if (metas.totalPages > 1) {
+          <button
+            (click)="previousPage(metas.totalPages)"
+            [class.outline]="metas.currentPage !== metas.totalPages">
+            {{ metas.totalPages }}
+          </button>
+        }
+
+        <!-- Bouton Next -->
+        <button
+          (click)="nextPage(metas.currentPage + 1, metas.totalPages)"
+          [disabled]="metas.currentPage === metas.totalPages">
+          Suivant →
+        </button>
+      </ul>
+
+      <!-- Info de pagination -->
+      <p style="text-align: center; margin-top: 1rem;">
+        <small>Page {{ metas.currentPage }} sur {{ metas.totalPages }}</small>
+      </p>
+    </nav>
+  }
+
+
+  <div class="grid responsive-cards">
+    @if ((characters$ | async)?.items; as characters) {
+      @for (character of characters; track character.id) {
+        <article>
+          <header>
+            <h2>{{ character.name }}</h2>
+            <small>{{ character.race }}</small>
+          </header>
+
+          <img [src]="character.image" alt="image de {{ character.name }}" style="width: 100%; height: 250px; object-fit: contain;">
+
+          <dl>
+            <dt>⚡ Ki</dt>
+            <dd>{{ character.ki }}</dd>
+
+            <dt>💫 Max Ki</dt>
+            <dd>{{ character.maxKi }}</dd>
+
+            <dt>🧬 Race</dt>
+            <dd>{{ character.race }}</dd>
+
+            <dt>👤 Genre</dt>
+            <dd>{{ character.gender }}</dd>
+          </dl>
+
+          <footer>
+            <small>🏛️ {{ character.affiliation }}</small>
+          </footer>
+        </article>
+      }
+    }
+  </div>
+</section>
