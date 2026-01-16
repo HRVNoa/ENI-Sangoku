@@ -1,0 +1,99 @@
+@if (character$ | async; as character) {
+  <!-- Bouton retour -->
+
+
+  <article>
+    <header>
+      <hgroup style="display: flex; justify-content: space-between; align-items: center">
+        <div>
+          <h1>{{ character.name }}</h1>
+          <p>{{ character.race }} • {{ character.gender }} • {{ character.affiliation }}</p>
+        </div>
+        <nav>
+          <ul>
+            <li><a routerLink="/" role="button" class="secondary outline">← Retour à la liste</a></li>
+          </ul>
+        </nav>
+      </hgroup>
+    </header>
+
+    <div class="grid">
+      <div style="display: flex; justify-content: center; align-items: center; height: inherit;">
+        <img [src]="character.image" [alt]="character.name" style="width: 50%;">
+      </div>
+
+      <div style="height: inherit;">
+        <h2>Statistiques</h2>
+        <dl>
+          <dt>⚡ Ki actuel :</dt>
+          <dd><mark>{{ character.ki }}</mark></dd>
+
+          <dt>💫 Ki maximum :</dt>
+          <dd><mark>{{ character.maxKi }}</mark></dd>
+
+          <dt>🧬 Race :</dt>
+          <dd>{{ character.race }}</dd>
+
+          <dt>👤 Genre :</dt>
+          <dd>{{ character.gender }}</dd>
+
+          <dt>🏛️ Affiliation :</dt>
+          <dd>{{ character.affiliation }}</dd>
+        </dl>
+
+        <section class="container" style="margin-top: 2rem;">
+          <h2>À propos</h2>
+          <p>{{ character.description }}</p>
+        </section>
+      </div>
+    </div>
+
+    @if (character.originPlanet) {
+      <section>
+        <h2>🌍 Planète d'origine</h2>
+        <div class="grid">
+          <div>
+            <img [src]="character.originPlanet.image" [alt]="character.originPlanet.name">
+          </div>
+          <div>
+            <hgroup>
+              <h3>{{ character.originPlanet.name }}</h3>
+              <p>
+                @if (character.originPlanet.isDestroyed) {
+                  <ins>❌ Planète détruite</ins>
+                } @else {
+                  <ins>✅ Planète active</ins>
+                }
+              </p>
+            </hgroup>
+            <p>{{ character.originPlanet.description }}</p>
+          </div>
+        </div>
+      </section>
+    }
+
+    @if (character.transformations && character.transformations.length > 0) {
+      <section>
+        <h2>⚡ Transformations ({{ character.transformations.length }})</h2>
+        <div class="grid">
+          @for (transformation of character.transformations; track transformation.id) {
+            <article>
+              <header>
+                <h4>{{ transformation.name }}</h4>
+              </header>
+              <img [src]="transformation.image" [alt]="transformation.name" style="width: 100%; height: 200px; object-fit: contain;">
+              <footer>
+                <small><strong>Ki:</strong> {{ transformation.ki }}</small>
+              </footer>
+            </article>
+          }
+        </div>
+      </section>
+    }
+
+  </article>
+} @else {
+  <article class="container" aria-busy="true">
+    Chargement du personnage...
+  </article>
+}

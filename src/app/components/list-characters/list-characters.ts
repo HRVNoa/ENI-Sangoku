@@ -3,13 +3,15 @@ import {Character} from '../../interfaces/character';
 import {ApiService} from '../../services/api-service';
 import {AsyncPipe, JsonPipe} from '@angular/common';
 import {Observable} from 'rxjs';
+import {RouterLink} from '@angular/router';
 
 @Component({
   selector: 'app-list-characters',
   standalone: true,
   imports: [
     JsonPipe,
-    AsyncPipe
+    AsyncPipe,
+    RouterLink
   ],
   templateUrl: './list-characters.html',
   styleUrl: './list-characters.css',

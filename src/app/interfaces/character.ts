@@ -1,3 +1,6 @@
+import {Planet} from './planet';
+import {Transformation} from './transformation';
+
 export interface Character {
   id: number,
   name: string,
@@ -8,5 +11,7 @@ export interface Character {
   description: string,
   image: string,
   affiliation: string,
-  deletedAt: string | null
+  deletedAt: string | null,
+  originPlanet : Planet,
+  transformations : Transformation[],
 }

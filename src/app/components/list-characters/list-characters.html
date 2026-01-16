@@ -1,14 +1,18 @@
 <section class="container">
 
   @if ((characters$ | async)?.meta; as metas) {
-    <nav>
+    <!-- Info de pagination -->
+    <p style="text-align: center; margin-top: 1rem;">
+      <small>Page {{ metas.currentPage }} / {{ metas.totalPages }}</small>
+    </p>
+    <nav style="display: flex; justify-content: center; align-items: center; margin-bottom: 2rem">
       <ul style="display: flex; justify-content: center; align-items: center; gap: 0.5rem; list-style: none; padding: 0;">
 
         <!-- Bouton Previous -->
         <button
           (click)="previousPage(metas.currentPage - 1)"
           [disabled]="metas.currentPage === 1">
-          ← Précédent
+          ←
         </button>
 
         <!-- Première page -->
@@ -52,14 +56,9 @@
         <button
           (click)="nextPage(metas.currentPage + 1, metas.totalPages)"
           [disabled]="metas.currentPage === metas.totalPages">
-          Suivant →
+          →
         </button>
       </ul>
-
-      <!-- Info de pagination -->
-      <p style="text-align: center; margin-top: 1rem;">
-        <small>Page {{ metas.currentPage }} sur {{ metas.totalPages }}</small>
-      </p>
     </nav>
   }
 
@@ -67,7 +66,7 @@
   <div class="grid responsive-cards">
     @if ((characters$ | async)?.items; as characters) {
       @for (character of characters; track character.id) {
-        <article>
+        <article routerLink="/character/{{character.id}}">
           <header>
             <h2>{{ character.name }}</h2>
             <small>{{ character.race }}</small>
