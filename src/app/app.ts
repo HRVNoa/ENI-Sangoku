@@ -1,12 +1,25 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import {Router, RouterLink, RouterOutlet} from '@angular/router';
+import {AuthService} from './services/auth-service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, RouterLink],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
   protected readonly title = signal('Sangoku');
+
+  constructor(private authService: AuthService, private router: Router) {
+  }
+
+  protected getUser() {
+    return this.authService.getUser();
+  }
+
+  protected logout() {
+    this.authService.logout();
+    this.router.navigate(['/login']);
+  }
 }
